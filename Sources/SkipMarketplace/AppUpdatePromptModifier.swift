@@ -50,9 +50,9 @@ private struct AppUpdatePromptModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: scenePhase, initial: true) { old, new in
-                if new == .active {
-                    Task(priority: .background) { await checkForUpdate() }
+            .task(id: scenePhase, priority: .background) {
+                if scenePhase == .active {
+                    await checkForUpdate()
                 }
             }
             #if !SKIP

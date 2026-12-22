@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "skip-marketplace",
     defaultLocalization: "en",
-    platforms: [.iOS(.v17), .macOS(.v14)],
+    platforms: [.iOS(.v16), .macCatalyst(.v16), .macOS(.v13)],
     products: [
         .library(name: "SkipMarketplace", type: .dynamic, targets: ["SkipMarketplace"]),
     ],
